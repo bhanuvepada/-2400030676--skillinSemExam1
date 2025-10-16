@@ -1,0 +1,57 @@
+import React, { useState } from 'react';
+import axios from 'axios';
+
+const AddPost = () => {
+  const [title, setTitle] = useState('');
+  const [body, setBody] = useState('');
+  const [message, setMessage] = useState('');
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    try {
+      const response = await axios.post('https://jsonplaceholder.typicode.com/posts', {
+        title,
+        body,
+      });
+      console.log('Response:', response.data);
+      setMessage('Post submitted successfully!');
+      setTitle('');
+      setBody('');
+    } catch (error) {
+      console.error('Error submitting post:', error);
+      setMessage('Failed to submit post.');
+    }
+  };
+
+  return (
+    <div style={{ maxWidth: '500px', margin: '0 auto' }}>
+      <h2>Add New Post</h2>
+      <form onSubmit={handleSubmit}>
+        <div>
+          <label>Title:</label><br />
+          <input
+            type="text"
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
+            required
+            style={{ width: '100%', padding: '8px' }}
+          />
+        </div>
+        <div style={{ marginTop: '10px' }}>
+          <label>Body:</label><br />
+          <textarea
+            value={body}
+            onChange={(e) => setBody(e.target.value)}
+            required
+            rows="5"
+            style={{ width: '100%', padding: '8px' }}
+          />
+        </div>
+        <button type="submit" style={{ marginTop: '15px' }}>Submit</button>
+      </form>
+      {message && <p style={{ marginTop: '15px' }}>{message}</p>}
+    </div>
+  );
+};
+
+export default AddPost;
